@@ -5,11 +5,11 @@
 
 import { motion, animate, useInView, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { 
-  CheckCircle2, 
-  Globe, 
-  Mail, 
-  MessageSquare, 
+import {
+  CheckCircle2,
+  Globe,
+  Mail,
+  MessageSquare,
   ChevronRight,
   Factory,
   Warehouse,
@@ -42,13 +42,13 @@ function CompletedFactoryVisual() {
   return (
     <div className="w-full h-full relative rounded-3xl overflow-hidden border border-white/20 tech-glow group">
       {/* Background Image - Completed Modern Factory */}
-      <img 
-        src="https://images.unsplash.com/photo-1536640898363-23910549ba0b?auto=format&fit=crop&q=80&w=1200" 
+      <img
+        src="https://images.unsplash.com/photo-1536640898363-23910549ba0b?auto=format&fit=crop&q=80&w=1200"
         alt="Completed Modern Industrial Facility"
         className="w-full h-full object-cover transform transition-transform duration-2000 group-hover:scale-110"
         referrerPolicy="no-referrer"
       />
-      
+
       {/* Dark Overlay Gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent"></div>
 
@@ -79,7 +79,7 @@ function CompletedFactoryVisual() {
       </div>
 
       {/* Spec Info Box */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1 }}
@@ -98,7 +98,7 @@ function CompletedFactoryVisual() {
       </motion.div>
 
       {/* Atmospheric Scanning Line */}
-      <motion.div 
+      <motion.div
         animate={{ top: ["0%", "100%", "0%"] }}
         transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
         className="absolute left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-30 shadow-[0_0_15px_var(--color-primary)] shadow-primary"
@@ -134,11 +134,11 @@ export default function App() {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 40, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       scale: 1,
-      transition: { duration: 0.8, ease: "backOut" } 
+      transition: { duration: 0.8, ease: "backOut" }
     }
   };
 
@@ -151,22 +151,21 @@ export default function App() {
   return (
     <div className="min-h-screen selection:bg-primary/20 selection:text-primary">
       {/* TopNavBar */}
-      <nav 
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          isScrolled ? "bg-surface/90 backdrop-blur-xl border-b border-on-surface/5 shadow-sm" : "bg-transparent border-b border-transparent"
-        }`}
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-surface/90 backdrop-blur-xl border-b border-on-surface/5 shadow-sm" : "bg-transparent border-b border-transparent"
+          }`}
       >
         <div className="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
           <div className="text-xl font-extrabold tracking-tighter text-on-surface">
-            Jstart Builders
+            Jstar Builders
           </div>
-          
+
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-x-8">
             {navLinks.map((link) => (
-              <a 
+              <a
                 key={link.name}
-                className="text-on-surface-variant font-medium text-sm tracking-tight hover:text-primary transition-colors duration-300" 
+                className="text-on-surface-variant font-medium text-sm tracking-tight hover:text-primary transition-colors duration-300"
                 href={link.href}
               >
                 {link.name}
@@ -178,9 +177,9 @@ export default function App() {
             <a href="#contact" className="hidden sm:block kinetic-gradient text-white px-6 py-2.5 rounded-lg font-bold text-sm tracking-tight active:scale-95 transition-transform duration-150 cursor-pointer">
               Get Started
             </a>
-            
+
             {/* Mobile Menu Toggle */}
-            <button 
+            <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="md:hidden p-2 text-on-surface-variant hover:text-primary transition-colors"
             >
@@ -209,7 +208,7 @@ export default function App() {
                     {link.name}
                   </a>
                 ))}
-                <a 
+                <a
                   href="#contact"
                   onClick={() => setIsMenuOpen(false)}
                   className="kinetic-gradient text-white text-center py-4 rounded-xl font-bold mt-2 cursor-pointer"
@@ -226,7 +225,7 @@ export default function App() {
         {/* Hero Section */}
         <section className="relative overflow-hidden mt-12 md:mt-20 px-8 py-20 md:py-32 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
@@ -250,15 +249,15 @@ export default function App() {
                 </button>
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ 
-                opacity: 1, 
+              animate={{
+                opacity: 1,
                 scale: 1,
                 y: [0, -10, 0],
               }}
-              transition={{ 
+              transition={{
                 duration: 0.8,
                 y: {
                   duration: 5,
@@ -270,7 +269,7 @@ export default function App() {
             >
               <div className="absolute -top-10 -right-10 w-96 h-96 bg-primary/10 rounded-full blur-[80px]"></div>
               <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-secondary/10 rounded-full blur-[80px]"></div>
-              
+
               <div className="relative z-10 w-full h-full">
                 <CompletedFactoryVisual />
               </div>
@@ -279,7 +278,7 @@ export default function App() {
         </section>
 
         {/* Stats Grid */}
-        <motion.section 
+        <motion.section
           id="projects"
           variants={scrollVariants}
           initial="hidden"
@@ -294,7 +293,7 @@ export default function App() {
               { label: "Day Delivery", value: 100, suffix: "" },
               { label: "Wide Presence", value: null, text: "TN" },
             ].map((stat, i) => (
-              <div 
+              <div
                 key={i}
                 className="bg-white p-8 rounded-2xl border-l-4 border-primary shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer"
               >
@@ -312,7 +311,7 @@ export default function App() {
         </motion.section>
 
         {/* Services */}
-        <motion.section 
+        <motion.section
           id="solutions"
           variants={scrollVariants}
           initial="hidden"
@@ -345,15 +344,15 @@ export default function App() {
                 img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800"
               }
             ].map((service, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 whileHover={{ y: -10 }}
                 className="bg-surface-container p-0 rounded-3xl group overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/10 cursor-pointer"
               >
                 <div className="aspect-video relative overflow-hidden">
-                  <img 
-                    alt={service.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                  <img
+                    alt={service.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     src={service.img}
                     referrerPolicy="no-referrer"
                   />
@@ -372,7 +371,7 @@ export default function App() {
         </motion.section>
 
         {/* ROI Comparison */}
-        <motion.section 
+        <motion.section
           variants={scrollVariants}
           initial="hidden"
           whileInView="visible"
@@ -395,7 +394,7 @@ export default function App() {
                       <span className="text-error font-extrabold">12 Months</span>
                     </div>
                     <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                      <motion.div 
+                      <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: "100%" }}
                         viewport={{ once: true }}
@@ -406,11 +405,11 @@ export default function App() {
                   </div>
                   <div className="bg-primary/20 p-6 rounded-2xl border border-primary/30">
                     <div className="flex justify-between items-center mb-4">
-                      <span className="font-bold text-primary-container">Jstart Kinetic Method</span>
+                      <span className="font-bold text-primary-container">Jstar Kinetic Method</span>
                       <span className="text-primary-container font-extrabold">100 Days</span>
                     </div>
                     <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                      <motion.div 
+                      <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: "28%" }}
                         viewport={{ once: true }}
@@ -422,9 +421,9 @@ export default function App() {
                 </div>
               </div>
               <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
-                <img 
-                  alt="Fast Construction" 
-                  className="w-full h-full object-cover opacity-80" 
+                <img
+                  alt="Fast Construction"
+                  className="w-full h-full object-cover opacity-80"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZLGqhNS9KE47sj59iPKNFkjngN3Y7UlIu9cplSQLuRpcTzn-0BdRXEMIICpICDXm7tM1AvGejS36sXgR6iWMkHf7HxT4anrhIWz26PcUVFh7NIb6qIveaMV1k2sSHOAHQy8wsC-VNUYHMlAXRVlKUKlpKlP0MT3seSSopyJg_mRrmNli9iE4BAB_6IfBX3dWDU6SXzEDcaeB4RWYeVCUA3rylBug13oKshKTn9zbBJkUkcMq3nrmGHm22_6xyJFXQZ2u71af8lF29"
                   referrerPolicy="no-referrer"
                 />
@@ -434,11 +433,11 @@ export default function App() {
         </motion.section>
 
         {/* Process Flow */}
-        <section 
+        <section
           id="process"
           className="px-8 py-24 max-w-7xl mx-auto overflow-hidden"
         >
-          <motion.div 
+          <motion.div
             variants={scrollVariants}
             initial="hidden"
             whileInView="visible"
@@ -450,7 +449,7 @@ export default function App() {
           </motion.div>
           <div className="relative">
             <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-surface-container-highest -translate-y-1/2 z-0"></div>
-            <motion.div 
+            <motion.div
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -463,7 +462,7 @@ export default function App() {
                 { step: "03", title: "Build", desc: "Fast-track fabrication & onsite civil work." },
                 { step: "04", title: "Delivery", desc: "Safety audits & final facility handover." },
               ].map((item, i) => (
-                <motion.div 
+                <motion.div
                   key={i}
                   variants={itemVariants}
                   className="bg-surface p-6 text-center group cursor-pointer"
@@ -480,7 +479,7 @@ export default function App() {
         </section>
 
         {/* Lead Capture */}
-        <motion.section 
+        <motion.section
           id="contact"
           variants={scrollVariants}
           initial="hidden"
@@ -511,18 +510,18 @@ export default function App() {
               <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                 <div>
                   <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Full Name</label>
-                  <input 
-                    className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5" 
-                    placeholder="John Doe" 
-                    type="text" 
+                  <input
+                    className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5"
+                    placeholder="John Doe"
+                    type="text"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Phone Number</label>
-                  <input 
-                    className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5" 
-                    placeholder="+91 98765 43210" 
-                    type="tel" 
+                  <input
+                    className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5"
+                    placeholder="+91 98765 43210"
+                    type="tel"
                   />
                 </div>
                 <div>
@@ -549,9 +548,9 @@ export default function App() {
       <footer className="bg-surface-container-low w-full pt-16 pb-8">
         <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-6">
-            <div className="text-lg font-black text-on-surface">Jstart Builders</div>
+            <div className="text-lg font-black text-on-surface">Jstar Builders</div>
             <p className="text-on-surface-variant text-sm leading-relaxed">
-              © 2024 Jstart Builders. Engineered for Excellence.
+              © 2024 Jstar Builders. Engineered for Excellence.
             </p>
             <div className="flex gap-4">
               <a className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-all" href="#">
@@ -588,9 +587,9 @@ export default function App() {
       </footer>
 
       {/* Floating Action Button */}
-      <a 
-        className="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-transform z-50" 
-        href="https://wa.me/911234567890" 
+      <a
+        className="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-transform z-50"
+        href="https://wa.me/911234567890"
         target="_blank"
         rel="noreferrer"
       >
