@@ -16,7 +16,22 @@ import {
   Cpu,
   ArrowRight,
   Menu,
-  X
+  X,
+  Briefcase,
+  Building,
+  Building2,
+  Layers,
+  Shield,
+  Network,
+  PenTool,
+  Zap,
+  CircleDollarSign,
+  ShieldCheck,
+  Compass,
+  Target,
+  PencilRuler,
+  MapPin,
+  Maximize
 } from "lucide-react";
 
 function CountUp({ to, duration = 2, suffix = "" }: { to: number; duration?: number; suffix?: string }) {
@@ -40,17 +55,9 @@ function CountUp({ to, duration = 2, suffix = "" }: { to: number; duration?: num
 
 function CompletedFactoryVisual() {
   return (
-    <div className="w-full h-full relative rounded-3xl overflow-hidden border border-white/20 tech-glow group">
-      {/* Background Image - Completed Modern Factory */}
-      <img
-        src="https://images.unsplash.com/photo-1536640898363-23910549ba0b?auto=format&fit=crop&q=80&w=1200"
-        alt="Completed Modern Industrial Facility"
-        className="w-full h-full object-cover transform transition-transform duration-2000 group-hover:scale-110"
-        referrerPolicy="no-referrer"
-      />
-
+    <div className="w-full h-full relative rounded-3xl overflow-hidden border border-white/20 bg-white/5 backdrop-blur-sm tech-glow group shadow-2xl">
       {/* Dark Overlay Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/20 to-transparent"></div>
 
       {/* Blueprint/Tech Overlays */}
       <svg viewBox="0 0 500 500" className="absolute inset-0 w-full h-full pointer-events-none opacity-40">
@@ -110,7 +117,32 @@ function CompletedFactoryVisual() {
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [formData, setFormData] = useState({ name: "", phone: "", projectType: "" });
+  const [phoneError, setPhoneError] = useState("");
   const { scrollY } = useScroll();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(e => console.log("Video autoplay blocked:", e));
+    }
+  }, []);
+
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const { name, phone, projectType } = formData;
+
+    const cleanPhone = phone.replace(/[\s-]/g, '');
+    if (!/^(?:\+91|91|0)?[6-9]\d{9}$/.test(cleanPhone)) {
+      setPhoneError("Please enter a valid Indian number");
+      return;
+    }
+    setPhoneError("");
+
+    const message = `Hello JStar Builders,\n\nI would like to request a free site visit.\n\n*Name:* ${name || 'Not provided'}\n*Phone:* ${phone || 'Not provided'}\n*Project Type:* ${projectType || 'Not selected'}`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/919942178983?text=${encodedMessage}`, "_blank");
+  };
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 20);
@@ -143,21 +175,23 @@ export default function App() {
   };
 
   const navLinks = [
-    { name: "Solutions", href: "#solutions" },
-    { name: "Process", href: "#process" },
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
     { name: "Projects", href: "#projects" },
+    { name: "Process", href: "#process" },
   ];
 
   return (
-    <div className="min-h-screen selection:bg-primary/20 selection:text-primary">
+    <div id="home" className="min-h-screen selection:bg-primary/20 selection:text-primary">
       {/* TopNavBar */}
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-surface/90 backdrop-blur-xl border-b border-on-surface/5 shadow-sm" : "bg-transparent border-b border-transparent"
           }`}
       >
         <div className="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
-          <div className="text-xl font-extrabold tracking-tighter text-on-surface">
-            Jstar Builders
+          <div className={`text-xl font-extrabold tracking-tighter transition-colors duration-300 ${isScrolled ? 'text-on-surface' : 'text-white'}`}>
+            JStar Builders
           </div>
 
           {/* Desktop Nav */}
@@ -165,7 +199,7 @@ export default function App() {
             {navLinks.map((link) => (
               <a
                 key={link.name}
-                className="text-on-surface-variant font-medium text-sm tracking-tight hover:text-primary transition-colors duration-300"
+                className={`font-medium text-sm tracking-tight hover:text-primary transition-colors duration-300 ${isScrolled ? 'text-on-surface-variant' : 'text-white/90'}`}
                 href={link.href}
               >
                 {link.name}
@@ -174,14 +208,14 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-4">
-            <a href="#contact" className="hidden sm:block kinetic-gradient text-white px-6 py-2.5 rounded-lg font-bold text-sm tracking-tight active:scale-95 transition-transform duration-150 cursor-pointer">
+            <a href="#contact" className="hidden sm:block kinetic-gradient text-white px-6 py-2.5 rounded-lg font-bold text-sm tracking-tight active:scale-95 transition-transform duration-150 cursor-pointer shadow-lg shadow-primary/20">
               Get Started
             </a>
 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 text-on-surface-variant hover:text-primary transition-colors"
+              className={`md:hidden p-2 transition-colors ${isScrolled ? 'text-on-surface-variant hover:text-primary' : 'text-white hover:text-primary-container'}`}
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -202,7 +236,17 @@ export default function App() {
                   <a
                     key={link.name}
                     href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsMenuOpen(false);
+
+                      setTimeout(() => {
+                        const target = document.querySelector(link.href);
+                        if (target) {
+                          target.scrollIntoView({ behavior: "smooth" });
+                        }
+                      }, 300); // small delay fixes mobile issue
+                    }}
                     className="text-lg font-bold text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
                   >
                     {link.name}
@@ -210,7 +254,17 @@ export default function App() {
                 ))}
                 <a
                   href="#contact"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsMenuOpen(false);
+
+                    setTimeout(() => {
+                      const target = document.getElementById('contact');
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }, 200);
+                  }}
                   className="kinetic-gradient text-white text-center py-4 rounded-xl font-bold mt-2 cursor-pointer"
                 >
                   Get Started
@@ -221,152 +275,292 @@ export default function App() {
         </AnimatePresence>
       </nav>
 
-      <main className="pt-20 md:pt-0">
+      <main className="pt-0">
         {/* Hero Section */}
-        <section className="relative overflow-hidden mt-12 md:mt-20 px-8 py-20 md:py-32 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="z-10"
-            >
-              <span className="inline-block px-4 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-bold tracking-widest uppercase mb-6">
-                Engineering Future
-              </span>
-              <h1 className="text-5xl md:text-7xl font-extrabold text-on-surface leading-[1.1] tracking-tight mb-8">
-                The Future of Industry, Built in <span className="text-primary">100 Days</span>
-              </h1>
-              <p className="text-lg text-on-surface-variant max-w-xl mb-10 leading-relaxed">
-                Precision engineering meets rapid execution. We deliver high-tech PEB + Civil turnkey solutions across Tamil Nadu, powering the next generation of manufacturing.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <button className="kinetic-gradient text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 transition-all active:scale-95 cursor-pointer">
-                  Get Started
-                </button>
-                <button className="bg-surface-container-highest text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all active:scale-95 border border-primary/10 cursor-pointer">
-                  Explore Solutions
-                </button>
-              </div>
-            </motion.div>
+        <section className="relative overflow-hidden w-full min-h-screen flex items-center pt-24 pb-20">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            onLoadStart={() => console.log("Video: load started")}
+            onCanPlay={() => console.log("Video: can play")}
+            onPlaying={() => console.log("Video: playing")}
+            onError={(e) => console.error("Video error:", e)}
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src="/videos/Hero-Section-Indus-update.mp4" type="video/mp4" />
+          </video>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: [0, -10, 0],
-              }}
-              transition={{
-                duration: 0.8,
-                y: {
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }
-              }}
-              className="relative group aspect-square"
-            >
-              <div className="absolute -top-10 -right-10 w-96 h-96 bg-primary/10 rounded-full blur-[80px]"></div>
-              <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-secondary/10 rounded-full blur-[80px]"></div>
+          {/* Dark Overlays for Readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent pointer-events-none"></div>
+          <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black/70 to-transparent pointer-events-none"></div>
 
-              <div className="relative z-10 w-full h-full">
-                <CompletedFactoryVisual />
-              </div>
-            </motion.div>
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="z-10"
+              >
+
+                <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-8">
+                  The Future of Industry, Built in <span className="text-primary-container">100 Days</span>
+                </h1>
+                <p className="text-lg text-white/80 max-w-xl mb-10 leading-relaxed font-medium">
+                  Precision engineering meets rapid execution. We deliver high-tech PEB + Civil turnkey solutions across Tamil Nadu, powering the next generation of manufacturing.
+                </p>
+                <div className="flex flex-wrap gap-4">
+
+                  <button
+                    onClick={() => {
+                      document.getElementById("services")?.scrollIntoView({
+                        behavior: "smooth",
+                      });
+                    }}
+                    className="bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all active:scale-95 border border-white/20 cursor-pointer shadow-lg"
+                  >
+                    Explore Services
+                  </button>
+                </div>
+              </motion.div>
+
+            </div>
           </div>
         </section>
 
-        {/* Stats Grid */}
+        {/* About & Stats */}
         <motion.section
-          id="projects"
+          id="about"
           variants={scrollVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="px-8 py-16 bg-surface-container-low"
+          className="px-8 py-24 bg-surface-container-low"
         >
-          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { label: "Projects", value: 100, suffix: "+" },
-              { label: "Sq.Ft Built", value: 1, suffix: "M+" },
-              { label: "Day Delivery", value: 100, suffix: "" },
-              { label: "Wide Presence", value: null, text: "TN" },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="bg-white p-8 rounded-2xl border-l-4 border-primary shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer"
-              >
-                <div className="text-4xl font-extrabold text-on-surface mb-2">
-                  {stat.value !== null ? (
-                    <CountUp to={stat.value} suffix={stat.suffix} />
-                  ) : (
-                    stat.text
-                  )}
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-10">
+              <div>
+                <h2 className="text-4xl font-extrabold text-on-surface mb-6">About JStar Builders</h2>
+                <div className="w-20 h-1.5 kinetic-gradient rounded-full mb-8"></div>
+                <div className="space-y-6 text-lg text-on-surface-variant leading-relaxed">
+                  <p>
+                    JStar Builders is a forward-thinking construction company specializing in industrial infrastructure and steel structure solutions. We focus on delivering high-performance buildings that combine durability, efficiency, and modern engineering standards.
+                  </p>
+                  <p>
+                    With strong expertise in pre-engineered buildings, industrial project execution, and advanced structural systems, we provide end-to-end solutions tailored to meet evolving business needs. Our approach emphasizes precision planning, quality materials, and timely project delivery.
+                  </p>
+                  <p>
+                    We are committed to building long-lasting industrial spaces that support growth, productivity, and operational excellence.
+                  </p>
                 </div>
-                <div className="text-sm font-bold text-on-surface-variant uppercase tracking-widest">{stat.label}</div>
               </div>
-            ))}
+              <div className="relative aspect-square md:aspect-video lg:aspect-square rounded-3xl overflow-hidden shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=1200"
+                  alt="Industrial Construction"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              </div>
+            </div>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {[
+                { label: "Years of Experience", value: 15, suffix: "+" },
+                { label: "Projects Completed", value: 150, suffix: "+" },
+                { label: "Industrial Clients", value: 50, suffix: "+" },
+                { label: "Sq.ft Delivered", value: 2, suffix: "M+" },
+              ].map((stat, i) => (
+                <div
+                  key={i}
+                  className="bg-white p-8 rounded-2xl border-l-4 border-primary shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer"
+                >
+                  <div className="text-4xl md:text-5xl font-extrabold text-on-surface mb-2">
+                    <CountUp to={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <div className="text-sm font-bold text-on-surface-variant uppercase tracking-widest">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.section>
 
         {/* Services */}
         <motion.section
-          id="solutions"
+          id="services"
           variants={scrollVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           className="px-8 py-24 max-w-7xl mx-auto"
         >
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold text-on-surface mb-4">Core Industrial Expertise</h2>
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <h2 className="text-4xl font-extrabold text-on-surface mb-6">Our Industrial Expertise</h2>
+            <p className="text-lg text-on-surface-variant mb-6 leading-relaxed">
+              Delivering advanced industrial infrastructure with precision engineering, scalable design, and modern construction technologies.
+            </p>
             <div className="w-20 h-1.5 kinetic-gradient mx-auto rounded-full"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {[
               {
-                title: "Factory Construction",
-                desc: "Turnkey PEB solutions for medium to large-scale industrial plants with heavy machinery foundation support.",
-                icon: <Factory className="w-8 h-8" />,
+                title: "Industrial Project Development",
+                desc: "End-to-end execution of industrial projects, covering planning, design, engineering, and construction. We deliver fully integrated solutions tailored to operational efficiency and long-term scalability.",
+                icon: <Briefcase className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1561321770-f93b5dea26db?auto=format&fit=crop&q=80&w=800"
+              },
+              {
+                title: "Pre-Engineered Buildings (PEB)",
+                desc: "Modern construction solutions using pre-fabricated steel components, enabling faster project delivery, cost efficiency, and superior structural performance.",
+                icon: <Building className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&q=80&w=800"
+              },
+              {
+                title: "PEB Factory Buildings",
+                desc: "Specialized factory structures designed with optimized layouts for production workflows, heavy machinery, and industrial operations.",
+                icon: <Factory className="w-6 h-6" />,
                 img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800"
               },
               {
-                title: "Warehouse Buildings",
-                desc: "Smart storage solutions with high-eave height, ventilation engineering, and multi-bay layouts.",
-                icon: <Warehouse className="w-8 h-8" />,
-                img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800"
+                title: "PEB Steel Structures",
+                desc: "High-strength steel frameworks engineered for durability, flexibility, and rapid installation across industrial and commercial applications.",
+                icon: <Layers className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&q=80&w=800"
               },
               {
-                title: "Manufacturing Units",
-                desc: "Customized workflows for assembly lines, textile units, and automotive parts manufacturing zones.",
-                icon: <Cpu className="w-8 h-8" />,
-                img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800"
+                title: "Industrial Roofing Solutions",
+                desc: "Advanced roofing systems including metal sheets, insulation, and weather-resistant designs that ensure durability, thermal efficiency, and long-term protection.",
+                icon: <Shield className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1602193230480-7840a38eb0c3?auto=format&fit=crop&q=80&w=800"
+              },
+              {
+                title: "Space Frame Structures",
+                desc: "Lightweight yet highly rigid structural systems ideal for large-span areas such as warehouses, stadiums, and industrial facilities with minimal column support.",
+                icon: <Network className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&q=80&w=800"
+              },
+              {
+                title: "Multi-Storey Steel Buildings",
+                desc: "Innovative multi-level steel structures offering faster construction, high load-bearing capacity, and efficient space utilization for modern industrial needs.",
+                icon: <Building2 className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800"
+              },
+              {
+                title: "Architectural Buildings",
+                desc: "Custom-designed buildings that combine structural strength with modern architectural aesthetics, suitable for commercial and industrial environments.",
+                icon: <PenTool className="w-6 h-6" />,
+                img: "https://images.unsplash.com/photo-1551038247-3d9af20df552?auto=format&fit=crop&q=80&w=800"
               }
             ].map((service, i) => (
               <motion.div
                 key={i}
+                variants={itemVariants}
                 whileHover={{ y: -10 }}
-                className="bg-surface-container p-0 rounded-3xl group overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/10 cursor-pointer"
+                className="bg-surface-container p-0 rounded-3xl group overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 cursor-pointer flex flex-col relative"
               >
-                <div className="aspect-video relative overflow-hidden">
+                <div className="aspect-video relative overflow-hidden shrink-0">
                   <img
                     alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 blur-0 group-hover:blur-sm"
                     src={service.img}
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl flex items-center justify-center text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute bottom-4 left-4 w-12 h-12 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl flex items-center justify-center text-white scale-100 group-hover:scale-110 transition-transform">
                     {service.icon}
                   </div>
                 </div>
-                <div className="p-10">
-                  <h3 className="text-2xl font-bold text-on-surface mb-4">{service.title}</h3>
-                  <p className="text-on-surface-variant leading-relaxed">{service.desc}</p>
+                <div className="p-6 flex-1 flex flex-col relative bg-surface group-hover:bg-surface-container-low transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-on-surface mb-3 group-hover:text-primary transition-colors">{service.title}</h3>
+                  <p className="text-sm text-on-surface-variant leading-relaxed mb-4">{service.desc}</p>
+                  <div className="mt-auto flex items-center text-primary font-bold text-sm tracking-widest uppercase opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                    Learn More <ArrowRight className="w-4 h-4 ml-2" />
+                  </div>
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+        </motion.section>
+
+        {/* Why Choose Us */}
+        <motion.section
+          variants={scrollVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="px-8 py-24 bg-surface-container-lowest"
+        >
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-extrabold text-on-surface mb-6">Why Choose JStar Builders</h2>
+              <div className="w-20 h-1.5 kinetic-gradient mx-auto rounded-full"></div>
+            </div>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {[
+                {
+                  title: "End-to-End Project Execution",
+                  desc: "From concept to completion, we handle every stage with precision and accountability.",
+                  icon: <Target className="w-8 h-8" />
+                },
+                {
+                  title: "Expertise in PEB & Steel Structures",
+                  desc: "Strong specialization in pre-engineered buildings and advanced steel construction systems.",
+                  icon: <Layers className="w-8 h-8" />
+                },
+                {
+                  title: "Fast-Track Construction",
+                  desc: "Optimized processes and modern techniques ensure faster project delivery without compromising quality.",
+                  icon: <Zap className="w-8 h-8" />
+                },
+                {
+                  title: "Cost-Effective Solutions",
+                  desc: "Efficient design and material optimization to deliver maximum value within budget.",
+                  icon: <CircleDollarSign className="w-8 h-8" />
+                },
+                {
+                  title: "Quality & Durability",
+                  desc: "Use of high-grade materials and strict quality standards for long-lasting structures.",
+                  icon: <ShieldCheck className="w-8 h-8" />
+                },
+                {
+                  title: "Custom Design Approach",
+                  desc: "Every project is tailored to meet specific industrial and business requirements.",
+                  icon: <PencilRuler className="w-8 h-8" />
+                }
+              ].map((feature, i) => (
+                <motion.div
+                  key={i}
+                  variants={itemVariants}
+                  whileHover={{ y: -10 }}
+                  className="bg-surface p-8 rounded-3xl border border-on-surface/5 shadow-md hover:shadow-2xl hover:border-primary/20 transition-all duration-500 group relative overflow-hidden"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+                  <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-500 relative z-10 shadow-inner group-hover:shadow-primary/50 group-hover:-translate-y-1">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-on-surface mb-3 relative z-10 group-hover:text-primary transition-colors duration-300">{feature.title}</h3>
+                  <p className="text-sm text-on-surface-variant leading-relaxed relative z-10">{feature.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </motion.section>
 
@@ -405,7 +599,7 @@ export default function App() {
                   </div>
                   <div className="bg-primary/20 p-6 rounded-2xl border border-primary/30">
                     <div className="flex justify-between items-center mb-4">
-                      <span className="font-bold text-primary-container">Jstar Kinetic Method</span>
+                      <span className="font-bold text-primary-container">JStar Kinetic Method</span>
                       <span className="text-primary-container font-extrabold">100 Days</span>
                     </div>
                     <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
@@ -478,6 +672,127 @@ export default function App() {
           </div>
         </section>
 
+        {/* Recent Projects */}
+        <motion.section
+          id="projects"
+          variants={scrollVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="px-8 py-24 bg-surface"
+        >
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16 max-w-3xl mx-auto">
+              <h2 className="text-4xl font-extrabold text-on-surface mb-6">Recent Projects</h2>
+              <p className="text-lg text-on-surface-variant mb-6 leading-relaxed">
+                Showcasing our latest industrial and steel construction projects delivered with precision, speed, and quality.
+              </p>
+              <div className="w-20 h-1.5 kinetic-gradient mx-auto rounded-full"></div>
+            </div>
+
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"
+            >
+              {[
+                {
+                  title: "Modern Warehouse Facility",
+                  desc: "Large-scale warehouse construction designed for logistics and storage efficiency.",
+                  location: "Tamil Nadu",
+                  size: "50,000 sq.ft",
+                  type: "Steel Structure",
+                  img: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&q=80&w=800"
+                },
+                {
+                  title: "PEB Factory Building",
+                  desc: "Pre-engineered building for industrial manufacturing with optimized layout and durability.",
+                  location: "Coimbatore",
+                  size: "35,000 sq.ft",
+                  type: "PEB",
+                  img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=800"
+                },
+                {
+                  title: "Industrial Roofing Project",
+                  desc: "High-performance roofing installation with weather-resistant metal panels.",
+                  location: "Chennai",
+                  size: "20,000 sq.ft",
+                  type: "Roofing",
+                  img: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&q=80&w=800"
+                },
+                {
+                  title: "Space Frame Structure",
+                  desc: "Large-span structure with minimal columns for maximum usable space.",
+                  location: "Madurai",
+                  size: "40,000 sq.ft",
+                  type: "Space Frame",
+                  img: "https://images.unsplash.com/photo-1481277542470-605612bd2d61?auto=format&fit=crop&q=80&w=800"
+                },
+                {
+                  title: "Multi-Storey Steel Building",
+                  desc: "Multi-level industrial building with high load-bearing steel framework.",
+                  location: "Trichy",
+                  size: "60,000 sq.ft",
+                  type: "Steel Structure",
+                  img: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&q=80&w=800"
+                },
+                {
+                  title: "Architectural Industrial Building",
+                  desc: "Modern industrial building combining structural efficiency with aesthetic design.",
+                  location: "Salem",
+                  size: "30,000 sq.ft",
+                  type: "Architectural",
+                  img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800"
+                }
+              ].map((project, i) => (
+                <motion.div
+                  key={i}
+                  variants={itemVariants}
+                  whileHover={{ y: -10 }}
+                  className="bg-surface-container-low rounded-3xl group overflow-hidden border border-on-surface/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col"
+                >
+                  <div className="relative aspect-video overflow-hidden">
+                    <img
+                      src={project.img}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                      <button className="bg-primary text-white font-bold py-2 px-6 rounded-full transform translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100 shadow-xl cursor-pointer">
+                        View Project
+                      </button>
+                    </div>
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col bg-surface">
+                    <h3 className="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed mb-6 flex-1">{project.desc}</p>
+                    <div className="flex flex-wrap gap-2 mt-auto">
+                      <div className="flex items-center text-xs font-medium text-on-surface-variant bg-surface-container-low px-3 py-1.5 rounded-lg">
+                        <MapPin className="w-3.5 h-3.5 mr-1.5 text-primary" /> {project.location}
+                      </div>
+                      <div className="flex items-center text-xs font-medium text-on-surface-variant bg-surface-container-low px-3 py-1.5 rounded-lg">
+                        <Maximize className="w-3.5 h-3.5 mr-1.5 text-primary" /> {project.size}
+                      </div>
+                      <div className="flex items-center text-xs font-medium text-on-surface-variant bg-surface-container-low px-3 py-1.5 rounded-lg">
+                        <Building className="w-3.5 h-3.5 mr-1.5 text-primary" /> {project.type}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <div className="text-center">
+              <button className="bg-surface-container border border-on-surface/10 text-on-surface hover:text-primary px-8 py-4 rounded-xl font-bold hover:bg-surface-container-high transition-all shadow-sm hover:shadow-md cursor-pointer">
+                View All Projects
+              </button>
+            </div>
+          </div>
+        </motion.section>
+
         {/* Lead Capture */}
         <motion.section
           id="contact"
@@ -488,49 +803,92 @@ export default function App() {
           className="px-8 py-24 max-w-7xl mx-auto"
         >
           <div className="bg-surface-container rounded-[2rem] overflow-hidden flex flex-col md:flex-row shadow-2xl shadow-primary/5">
-            <div className="md:w-1/2 p-12 lg:p-20 kinetic-gradient text-white">
-              <h2 className="text-4xl font-extrabold mb-6">Plan Your Site Visit Today</h2>
-              <p className="text-white/80 text-lg mb-10">
-                Our engineering team will visit your site, analyze requirements, and provide a preliminary feasibility report within 48 hours.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  "No-obligation site assessment",
-                  "Preliminary budget estimation",
-                  "100-day timeline roadmap"
-                ].map((benefit, i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-white/60" />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="md:w-1/2 p-12 lg:p-20 kinetic-gradient text-white relative overflow-hidden">
+              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541888081622-1db1162485eb?auto=format&fit=crop&q=80')] mix-blend-overlay opacity-10 bg-cover bg-center mt-auto"></div>
+              <div className="relative z-10">
+                <span className="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-widest mb-4">Get Started</span>
+                <h2 className="text-4xl font-extrabold mb-6">Plan Your Site Visit Today</h2>
+                <p className="text-white/80 text-lg mb-10">
+                  Our engineering team will visit your site, analyze requirements, and provide a preliminary feasibility report within 48 hours.
+                </p>
+                <ul className="space-y-4">
+                  {[
+                    "No-obligation site assessment",
+                    "Preliminary budget estimation",
+                    "100-day timeline roadmap"
+                  ].map((benefit, i) => (
+                    <li key={i} className="flex items-center gap-3">
+                      <CheckCircle2 className="w-6 h-6 text-white/60" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <div className="md:w-1/2 p-12 lg:p-20 bg-white">
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-6" onSubmit={handleWhatsAppSubmit}>
                 <div>
                   <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Full Name</label>
                   <input
                     className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5"
                     placeholder="John Doe"
                     type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Phone Number</label>
+                  <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex justify-between">
+                    <span>Phone Number</span>
+                    {phoneError && <span className="text-red-500 normal-case">{phoneError}</span>}
+                  </label>
                   <input
-                    className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5"
+                    className={`w-full px-4 py-3 bg-surface-container-low rounded-lg outline-none transition-all border ${phoneError ? 'border-red-500 focus:ring-2 focus:ring-red-500' : 'border-on-surface/5 focus:ring-2 focus:ring-primary'}`}
                     placeholder="+91 98765 43210"
                     type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => {
+                      setFormData({ ...formData, phone: e.target.value });
+                      if (phoneError) setPhoneError("");
+                    }}
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Project Type</label>
                   <div className="relative">
-                    <select className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5 appearance-none">
+                    <select
+                      className="w-full px-4 py-3 bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary outline-none transition-all border border-on-surface/5 appearance-none"
+                      required
+                      value={formData.projectType}
+                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                    >
+                      {/* Default */}
+                      <option value="">Select Project Type</option>
+
+                      {/* Core Industrial */}
                       <option>Factory Construction</option>
-                      <option>Warehouse</option>
-                      <option>PEB Modification</option>
+                      <option>Warehouse Buildings</option>
+                      <option>Manufacturing Units</option>
+
+                      {/* PEB */}
+                      <option>Pre-Engineered Buildings (PEB)</option>
+                      <option>PEB Factory Buildings</option>
+                      <option>PEB Steel Structures</option>
+
+                      {/* Structural */}
+                      <option>Space Frame Structures</option>
+                      <option>Multi-Storey Steel Buildings</option>
+
+                      {/* Roofing */}
+                      <option>Industrial Roofing Solutions</option>
+                      <option>Roof Replacement / Renovation</option>
+
+                      {/* Architectural */}
+                      <option>Architectural Buildings</option>
+
+
                     </select>
                     <ChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 rotate-90 w-5 h-5 text-on-surface-variant pointer-events-none" />
                   </div>
@@ -548,9 +906,9 @@ export default function App() {
       <footer className="bg-surface-container-low w-full pt-16 pb-8">
         <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-6">
-            <div className="text-lg font-black text-on-surface">Jstar Builders</div>
+            <div className="text-lg font-black text-on-surface">JStar Builders</div>
             <p className="text-on-surface-variant text-sm leading-relaxed">
-              © 2024 Jstar Builders. Engineered for Excellence.
+              © 2026 JStar Builders. Engineered for Excellence.
             </p>
             <div className="flex gap-4">
               <a className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-all" href="#">
@@ -563,7 +921,7 @@ export default function App() {
           </div>
           <div className="grid grid-cols-2 gap-8">
             <div>
-              <h5 className="text-xs uppercase tracking-widest font-bold text-on-surface mb-6">Solutions</h5>
+              <h5 className="text-xs uppercase tracking-widest font-bold text-on-surface mb-6">Services</h5>
               <ul className="space-y-4">
                 {["Chennai", "Coimbatore", "Madurai"].map((city) => (
                   <li key={city}>
@@ -589,7 +947,7 @@ export default function App() {
       {/* Floating Action Button */}
       <a
         className="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-transform z-50"
-        href="https://wa.me/911234567890"
+        href="https://wa.me/919942178983"
         target="_blank"
         rel="noreferrer"
       >
